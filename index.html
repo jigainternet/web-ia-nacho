@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nacho | IA Empresarial · Integración & Dirección de Proyectos</title>
+  <style>
+    :root {
+      --brand:   #0d1b2a;
+      --brand2:  #1a1a2e;
+      --accent:  #e94560;
+      --accent2: #0f3460;
+      --accent3: #00d4ff;
+      --light:   #f4f6f9;
+      --card:    #ffffff;
+      --text:    #1e2a38;
+      --muted:   #5a6578;
+      --border:  #e2e8f0;
+      --glow:    rgba(0, 212, 255, 0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--light);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ─────────────────────────────────────────── */
+    header {
+      background: linear-gradient(135deg, var(--brand) 0%, var(--accent2) 60%, #1a0a2e 100%);
+      padding: 48px 24px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(0,212,255,0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(233,69,96,0.10) 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+    /* Grid lines tech effect */
+    header::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent) 0%, #ff8c42 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 900;
+      color: #fff;
+      margin: 0 auto 18px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 0 0 4px rgba(233,69,96,0.25), 0 0 30px rgba(233,69,96,0.3);
+    }
+
+    header h1 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.5px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header h1 span {
+      color: var(--accent3);
+    }
+
+    .tagline {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.72);
+      font-style: italic;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-badges {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(0,212,255,0.30);
+      color: var(--accent3);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.4px;
+    }
+
+    /* ── WELCOME SCREEN ──────────────────────────────────── */
+    #welcome-screen {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+
+    .intro-text {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .intro-text h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--brand2);
+      margin-bottom: 8px;
+    }
+
+    .intro-text p {
+      color: var(--muted);
+      font-size: 0.97rem;
+      line-height: 1.6;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .personas-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .persona-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 20px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .persona-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent3));
+      transform: scaleX(0);
+      transition: transform 0.22s ease;
+    }
+
+    .persona-card:hover {
+      border-color: var(--accent3);
+      box-shadow: 0 8px 32px var(--glow), 0 2px 8px rgba(0,0,0,0.06);
+      transform: translateY(-3px);
+    }
+
+    .persona-card:hover::before { transform: scaleX(1); }
+
+    .persona-icon {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .persona-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--brand2);
+      margin-bottom: 6px;
+    }
+
+    .persona-card p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── CONTENT SCREEN ──────────────────────────────────── */
+    #content-screen {
+      display: none;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    .back-btn {
+      background: none;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      margin-bottom: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .back-btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .content-header {
+      margin-bottom: 24px;
+    }
+
+    .content-header h2 {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--brand2);
+    }
+
+    .content-header p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-top: 4px;
+    }
+
+    .topic-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .pill {
+      background: var(--light);
+      border: 2px solid var(--border);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .pill.active,
+    .pill:hover {
+      background: var(--brand2);
+      border-color: var(--brand2);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(13,27,42,0.18);
+    }
+
+    .pill.active {
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      border-color: transparent;
+    }
+
+    /* Panels */
+    .panel {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Info blocks */
+    .info-block {
+      background: var(--card);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .info-block h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent2);
+      margin-bottom: 6px;
+    }
+
+    .info-block p, .info-block li {
+      font-size: 0.91rem;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .info-block ul { padding-left: 18px; }
+    .info-block li { margin-bottom: 4px; }
+
+    /* Highlight box */
+    .highlight-box {
+      background: linear-gradient(135deg, var(--brand2) 0%, var(--accent2) 100%);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 14px;
+      color: #fff;
+    }
+
+    .highlight-box h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--accent3);
+    }
+
+    .highlight-box p, .highlight-box li {
+      font-size: 0.91rem;
+      color: rgba(255,255,255,0.88);
+      line-height: 1.65;
+    }
+
+    .highlight-box ul { padding-left: 18px; }
+    .highlight-box li { margin-bottom: 5px; }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      margin-bottom: 14px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 9px; top: 0; bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 18px;
+      background: var(--card);
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -23px; top: 18px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(233,69,96,0.2);
+    }
+
+    .tl-year {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .tl-item h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--brand2);
+      margin-bottom: 4px;
+    }
+
+    .tl-item p {
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Tags */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .tag-blue   { background: rgba(15,52,96,0.12); color: var(--accent2); }
+    .tag-cyan   { background: rgba(0,212,255,0.12); color: #0099bb; }
+    .tag-red    { background: rgba(233,69,96,0.12); color: var(--accent); }
+    .tag-green  { background: rgba(20,130,80,0.12); color: #148250; }
+    .tag-purple { background: rgba(100,50,150,0.12); color: #7030a0; }
+
+    /* Metric cards */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .metric-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      border-top: 3px solid var(--accent3);
+    }
+
+    .metric-card .num {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--accent2);
+      line-height: 1;
+    }
+
+    .metric-card .label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Tools grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tool-item {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 14px 10px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      border: 1px solid var(--border);
+    }
+
+    .tool-item .t-icon {
+      font-size: 1.4rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    /* CTA Strip */
+    .cta-strip {
+      background: linear-gradient(90deg, var(--accent) 0%, #c43060 100%);
+      border-radius: 12px;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+
+    .cta-strip p {
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .cta-strip span {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 400;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .cta-btn {
+      background: #fff;
+      color: var(--accent);
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 11px 22px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .cta-btn:hover {
+      background: #ffeef0;
+      transform: translateY(-1px);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 20px;
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 520px) {
+      .personas-grid   { grid-template-columns: 1fr; }
+      .metrics-grid    { grid-template-columns: 1fr; }
+      .tools-grid      { grid-template-columns: repeat(2, 1fr); }
+      .cta-strip       { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ──────────────────────────────────────────────── -->
+<header>
+  <div class="avatar">N</div>
+  <h1>Nacho · <span>IA Empresarial</span></h1>
+  <p class="tagline">Director de Proyectos · Integrador de Inteligencia Artificial en la Empresa</p>
+  <div class="header-badges">
+    <span class="badge">PMP Certified</span>
+    <span class="badge">AI Strategy</span>
+    <span class="badge">Process Automation</span>
+    <span class="badge">Change Management</span>
+  </div>
+</header>
+
+<!-- ── WELCOME SCREEN ──────────────────────────────────────── -->
+<div id="welcome-screen">
+  <div class="intro-text">
+    <h2>¿Qué te trae por aquí?</h2>
+    <p>Elige tu perfil y te muestro exactamente lo que puedo hacer por ti y por tu empresa. La IA no es el futuro, es el presente — y hay que saber usarla.</p>
+  </div>
+
+  <div class="personas-grid">
+
+    <div class="persona-card" onclick="showContent('ceo')">
+      <span class="persona-icon">🏢</span>
+      <h3>CEO / Dirección General</h3>
+      <p>Visión estratégica, ROI y transformación digital con IA. Lo que necesitas saber antes de decidir.</p>
+    </div>
+
+    <div class="persona-card" onclick="showContent('rrhh')">
+      <span class="persona-icon">👥</span>
+      <h3>RRHH / Gestión de Personas</h3>
+      <p>Formación de equipos, gestión del cambio y cómo integrar la IA sin que el equipo se quede atrás.</p>
+    </div>
+
+    <div class="persona-card" onclick="showContent('ops')">
+      <span class="persona-icon">⚙️</span>
+      <h3>Operaciones / Procesos</h3>
+      <p>Automatización, eficiencia y quick wins. Qué herramientas aplican a tu operación real.</p>
+    </div>
+
+    <div class="persona-card" onclick="showContent('tech')">
+      <span class="persona-icon">💻</span>
+      <h3>IT / Responsable Técnico</h3>
+      <p>Stack, integración de sistemas, seguridad y gobernanza. Los detalles técnicos que importan.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── CONTENT SCREEN ──────────────────────────────────────── -->
+<div id="content-screen">
+  <button class="back-btn" onclick="goBack()">← Volver</button>
+  <div class="content-header">
+    <h2 id="content-title"></h2>
+    <p id="content-subtitle"></p>
+  </div>
+
+  <div class="topic-pills" id="topic-pills"></div>
+  <div id="panels-container"></div>
+
+  <div class="cta-strip">
+    <div>
+      <p>¿Quieres explorar cómo aplica esto a tu empresa?</p>
+      <span>Una conversación sin compromiso puede cambiar tu hoja de ruta.</span>
+    </div>
+    <a class="cta-btn" href="https://www.linkedin.com/in/nacho-pmp" target="_blank">Conectar en LinkedIn →</a>
+  </div>
+</div>
+
+<footer>
+  Nacho · Director de Proyectos &amp; Especialista en IA Empresarial · <a href="https://www.linkedin.com/in/nacho-pmp" target="_blank" style="color:var(--accent);text-decoration:none;">LinkedIn</a>
+</footer>
+
+<script>
+  const profiles = {
+
+    ceo: {
+      title: "CEO / Dirección General",
+      subtitle: "La IA como palanca de competitividad: lo estratégico antes que lo técnico.",
+      topics: ["¿Por qué la IA ahora?", "Cómo empezar", "ROI y métricas", "Mi perfil para tu empresa"],
+      panels: [
+        /* Panel 0: ¿Por qué ahora? */
+        `<div class="highlight-box">
+          <h3>El momento es ahora, no mañana</h3>
+          <p>Las empresas que están integrando IA hoy no lo hacen porque tengan más presupuesto. Lo hacen porque decidieron empezar. El coste de esperar es mayor que el coste de equivocarse.</p>
+        </div>
+        <div class="info-block">
+          <h3>Lo que cambia con la IA en tu empresa</h3>
+          <ul>
+            <li>Decisiones más rápidas con datos reales, no intuiciones.</li>
+            <li>Procesos que se automatizan sin ampliar plantilla.</li>
+            <li>Equipos que trabajan en lo que tiene valor, no en lo repetitivo.</li>
+            <li>Ventaja competitiva medible frente a quienes no se han movido.</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h3>Los tres errores más comunes que veo en las empresas</h3>
+          <ul>
+            <li><strong>Esperar al momento ideal:</strong> no existe. La tecnología no para.</li>
+            <li><strong>Delegar solo en IT:</strong> la IA es un problema de negocio, no de infraestructura.</li>
+            <li><strong>Querer hacerlo todo a la vez:</strong> mejor un piloto que funcione que una transformación que no arranca.</li>
+          </ul>
+        </div>`,
+
+        /* Panel 1: Cómo empezar */
+        `<div class="info-block">
+          <h3>Mi metodología en 4 fases</h3>
+          <ul>
+            <li><strong>Diagnóstico:</strong> detecto dónde la IA tiene impacto real en tu negocio.</li>
+            <li><strong>Piloto:</strong> arrancamos con un caso de uso concreto y medible.</li>
+            <li><strong>Escalado:</strong> una vez validado, expandimos al resto de la organización.</li>
+            <li><strong>Cultura:</strong> formamos a las personas para que la adopción sea sostenible.</li>
+          </ul>
+        </div>
+        <div class="highlight-box">
+          <h3>Lo que diferencia mi enfoque</h3>
+          <p>No vengo a venderte tecnología. Vengo a resolver un problema de negocio. Soy Director de Proyectos antes que entusiasta de la IA — eso significa que gestiono plazos, riesgos y presupuesto igual que gestiono la parte técnica.</p>
+        </div>
+        <div class="info-block">
+          <h3>Formatos de colaboración</h3>
+          <ul>
+            <li>Consultoría de diagnóstico (sesión única de exploración)</li>
+            <li>Proyecto de implantación con acompañamiento</li>
+            <li>Taller ejecutivo para equipo directivo</li>
+            <li>Revisión de iniciativas IA en marcha</li>
+          </ul>
+        </div>`,
+
+        /* Panel 2: ROI y métricas */
+        `<div class="metrics-grid">
+          <div class="metric-card"><div class="num">-40%</div><div class="label">tiempo en tareas administrativas tras automatización</div></div>
+          <div class="metric-card"><div class="num">3×</div><div class="label">velocidad en generación de informes y análisis</div></div>
+          <div class="metric-card"><div class="num">-60%</div><div class="label">tiempo de onboarding con asistentes IA internos</div></div>
+          <div class="metric-card"><div class="num">+25%</div><div class="label">capacidad operativa sin incremento de headcount</div></div>
+        </div>
+        <div class="info-block">
+          <h3>Cómo medir el retorno real</h3>
+          <p>El ROI de la IA no siempre es directo. Las métricas que más importan en la práctica:</p>
+          <ul>
+            <li>Horas/semana liberadas por proceso automatizado</li>
+            <li>Tiempo de respuesta al cliente o al mercado</li>
+            <li>Reducción de errores en procesos críticos</li>
+            <li>Satisfacción del equipo (la IA bien implantada reduce frustración)</li>
+          </ul>
+        </div>`,
+
+        /* Panel 3: Mi perfil */
+        `<div class="highlight-box">
+          <h3>Por qué soy diferente</h3>
+          <p>No soy un técnico que aprendió de negocio ni un consultor que aprendió IA leyendo artículos. Llevo años en gestión de proyectos real y llevo años formándome en inteligencia artificial de forma sistemática — cursos, plataformas, experimentos y aplicaciones reales.</p>
+        </div>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-year">Base</div><h4>Dirección de Proyectos · PMP</h4><p>Certificación PMP y años de experiencia gestionando proyectos complejos. Gestión de equipos, plazos, riesgos y presupuesto.</p></div>
+          <div class="tl-item"><div class="tl-year">Formación IA</div><h4>Learning Heroes · e-ADIK · Plataformas norteamericanas</h4><p>Formación intensiva y continua en inteligencia artificial aplicada: desde fundamentos hasta herramientas de producción.</p></div>
+          <div class="tl-item"><div class="tl-year">Hoy</div><h4>Integrador IA Empresarial</h4><p>Combinando la visión de proyecto con el conocimiento técnico para llevar la IA a empresas que quieren resultados, no teoría.</p></div>
+        </div>
+        <div class="tags">
+          <span class="tag tag-blue">PMP</span>
+          <span class="tag tag-cyan">AI Strategy</span>
+          <span class="tag tag-red">Change Management</span>
+          <span class="tag tag-green">Process Design</span>
+          <span class="tag tag-purple">Training & Enablement</span>
+        </div>`
+      ]
+    },
+
+    rrhh: {
+      title: "RRHH / Gestión de Personas",
+      subtitle: "La IA cambia cómo trabaja la gente. Hay que gestionarlo bien.",
+      topics: ["Formación de equipos", "Gestión del cambio", "Selección y talento", "Roadmap de adopción"],
+      panels: [
+        /* Panel 0: Formación */
+        `<div class="info-block">
+          <h3>Formación práctica, no teórica</h3>
+          <p>La mayoría de la formación en IA que existe es conceptual. Lo que necesita tu equipo es saber qué herramienta usar mañana por la mañana para hacer su trabajo mejor. Eso es lo que ofrezco.</p>
+        </div>
+        <div class="highlight-box">
+          <h3>Mis talleres de formación incluyen</h3>
+          <ul>
+            <li>Diagnóstico previo: qué hace cada rol en el equipo</li>
+            <li>Selección de herramientas IA relevantes para ese rol</li>
+            <li>Práctica directa, no demos</li>
+            <li>Material de referencia post-taller</li>
+            <li>Seguimiento a las 4 semanas</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h3>Perfiles que más se benefician</h3>
+          <ul>
+            <li>Equipos comerciales y de marketing (generación de contenido, análisis)</li>
+            <li>Operaciones y administración (automatización de tareas repetitivas)</li>
+            <li>Dirección y mandos intermedios (síntesis de información, toma de decisiones)</li>
+            <li>Atención al cliente (asistentes y bases de conocimiento internas)</li>
+          </ul>
+        </div>`,
+
+        /* Panel 1: Gestión del cambio */
+        `<div class="info-block">
+          <h3>El problema no es la tecnología, es la resistencia</h3>
+          <p>Cuando alguien del equipo dice "eso no lo entiendo" o "mi trabajo no es así", no es terquedad. Es miedo a quedarse atrás. Hay que gestionarlo con un plan, no con un decreto.</p>
+        </div>
+        <div class="highlight-box">
+          <h3>Mi enfoque en gestión del cambio IA</h3>
+          <ul>
+            <li><strong>Identifica early adopters:</strong> hay siempre 2-3 personas que ya lo están usando. Ponlos delante.</li>
+            <li><strong>Comunica en términos de beneficio personal:</strong> "te va a quitar trabajo pesado", no "vamos a automatizar tu rol".</li>
+            <li><strong>Victorias rápidas:</strong> un primer caso de uso que funcione bien vale más que diez promesas.</li>
+            <li><strong>Espacio para fallar:</strong> el que prueba y falla está avanzando. El que no prueba, no.</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h3>Lo que yo gestiono en este proceso</h3>
+          <ul>
+            <li>Diseño del plan de comunicación interna</li>
+            <li>Identificación de resistencias y cómo abordarlas</li>
+            <li>Formación diferenciada por perfil y nivel</li>
+            <li>Métricas de adopción para RRHH</li>
+          </ul>
+        </div>`,
+
+        /* Panel 2: Selección y talento */
+        `<div class="info-block">
+          <h3>¿Qué perfil buscar cuando quieres IA en tu empresa?</h3>
+          <p>No siempre hace falta contratar un Data Scientist. A veces hace falta alguien que sepa conectar herramientas y entienda el negocio. Aquí te ayudo a definir qué necesitas realmente.</p>
+        </div>
+        <div class="highlight-box">
+          <h3>Los perfiles más demandados en 2025</h3>
+          <ul>
+            <li><strong>AI Operations:</strong> quien implementa y mantiene flujos automatizados</li>
+            <li><strong>Prompt Engineer:</strong> quien sabe sacar partido a los modelos de lenguaje</li>
+            <li><strong>AI Product Manager:</strong> quien define qué construir con IA y para quién</li>
+            <li><strong>Data Analyst con IA:</strong> analista que usa IA como copiloto</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h3>Cómo te ayudo</h3>
+          <ul>
+            <li>Definición de perfiles de rol específicos para IA</li>
+            <li>Criterios de evaluación técnica sin ser técnico</li>
+            <li>Formación a responsables de RRHH en evaluación de talento IA</li>
+          </ul>
+        </div>`,
+
+        /* Panel 3: Roadmap */
+        `<div class="info-block">
+          <h3>Roadmap realista de adopción (6 meses)</h3>
+        </div>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-year">Mes 1</div><h4>Diagnóstico y quick wins</h4><p>Identificar los 3 procesos con mayor potencial de automatización. Primer taller de formación.</p></div>
+          <div class="tl-item"><div class="tl-year">Mes 2-3</div><h4>Piloto controlado</h4><p>Implementar una solución en un equipo concreto. Medir. Iterar. Comunicar los resultados internamente.</p></div>
+          <div class="tl-item"><div class="tl-year">Mes 4-5</div><h4>Expansión y formación</h4><p>Ampliar el piloto al resto de la organización. Formación por grupos. Documentación de procesos IA.</p></div>
+          <div class="tl-item"><div class="tl-year">Mes 6</div><h4>Cultura y autonomía</h4><p>El equipo ya no depende de mí para el día a día. Revisión de métricas y siguiente ciclo.</p></div>
+        </div>`
+      ]
+    },
+
+    ops: {
+      title: "Operaciones / Procesos",
+      subtitle: "La IA aplicada a procesos reales. Sin humo, con resultados.",
+      topics: ["Automatización práctica", "Herramientas que uso", "Casos de uso reales", "Cómo lo implanto"],
+      panels: [
+        /* Panel 0: Automatización */
+        `<div class="info-block">
+          <h3>Qué procesos tienen más sentido automatizar</h3>
+          <p>No todo se automatiza igual. Los candidatos ideales para IA comparten estas características:</p>
+          <ul>
+            <li>Alta repetición (se hace más de 3 veces a la semana)</li>
+            <li>Basado en texto, datos o documentos</li>
+            <li>Con reglas relativamente claras</li>
+            <li>Que consume tiempo de personas cualificadas</li>
+          </ul>
+        </div>
+        <div class="highlight-box">
+          <h3>Los 5 procesos que más automatizo</h3>
+          <ul>
+            <li>Generación y resumen de informes internos</li>
+            <li>Clasificación y respuesta a correos/consultas</li>
+            <li>Extracción de datos de documentos (facturas, contratos, formularios)</li>
+            <li>Preparación de reuniones (resúmenes, briefings automáticos)</li>
+            <li>Creación de contenido estructurado (fichas, propuestas, presentaciones)</li>
+          </ul>
+        </div>`,
+
+        /* Panel 1: Herramientas */
+        `<div class="info-block">
+          <h3>Stack de herramientas que domino</h3>
+        </div>
+        <div class="tools-grid">
+          <div class="tool-item"><span class="t-icon">🤖</span>ChatGPT / Claude</div>
+          <div class="tool-item"><span class="t-icon">⚡</span>Make / n8n</div>
+          <div class="tool-item"><span class="t-icon">🔗</span>Zapier</div>
+          <div class="tool-item"><span class="t-icon">📊</span>Notion AI</div>
+          <div class="tool-item"><span class="t-icon">🎯</span>Microsoft Copilot</div>
+          <div class="tool-item"><span class="t-icon">📝</span>Google Workspace AI</div>
+          <div class="tool-item"><span class="t-icon">🔍</span>Perplexity</div>
+          <div class="tool-item"><span class="t-icon">🎨</span>Midjourney / DALL-E</div>
+          <div class="tool-item"><span class="t-icon">🗣️</span>ElevenLabs / HeyGen</div>
+        </div>
+        <div class="info-block">
+          <h3>Mi criterio para elegir herramientas</h3>
+          <p>Primero, lo que ya tienes. La mejor herramienta de IA es la que tu equipo va a usar mañana, no la más potente del mercado. Empezamos con lo que hay y escalamos cuando tenga sentido.</p>
+        </div>`,
+
+        /* Panel 2: Casos de uso */
+        `<div class="info-block">
+          <h3>Departamento Comercial</h3>
+          <ul>
+            <li>Redacción automática de propuestas desde briefing</li>
+            <li>Resumen de llamadas con próximos pasos</li>
+            <li>Personalización masiva de emails</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h3>Administración y Finanzas</h3>
+          <ul>
+            <li>Extracción de datos de facturas y contratos</li>
+            <li>Generación de informes financieros mensuales</li>
+            <li>Categorización automática de gastos</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h3>Marketing y Comunicación</h3>
+          <ul>
+            <li>Creación de contenido multicanal desde un briefing único</li>
+            <li>Adaptación de materiales para distintos formatos</li>
+            <li>Análisis de feedback y reseñas de clientes</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h3>Atención al Cliente</h3>
+          <ul>
+            <li>Asistente interno con la base de conocimiento de la empresa</li>
+            <li>Clasificación y priorización automática de tickets</li>
+            <li>Respuestas sugeridas para el equipo de soporte</li>
+          </ul>
+        </div>`,
+
+        /* Panel 3: Cómo lo implanto */
+        `<div class="highlight-box">
+          <h3>Mi metodología de implantación</h3>
+          <ul>
+            <li><strong>Semana 1:</strong> Mapa de procesos — entiendo cómo funciona tu operación</li>
+            <li><strong>Semana 2:</strong> Selección y prueba de herramientas candidatas</li>
+            <li><strong>Semana 3-4:</strong> Implementación del piloto con el equipo</li>
+            <li><strong>Semana 5-6:</strong> Ajustes, formación y documentación</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h3>Lo que entrego al final</h3>
+          <ul>
+            <li>Procesos documentados y funcionando</li>
+            <li>Equipo formado y autónomo</li>
+            <li>Manual de uso interno</li>
+            <li>Informe de resultados y recomendaciones de siguiente paso</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h3>Sin dependencia permanente</h3>
+          <p>Mi objetivo es que cuando me vaya, todo funcione sin mí. No construyo sistemas que requieran mi mantenimiento continuo salvo que sea lo que necesitas. La autonomía de tu equipo es parte del entregable.</p>
+        </div>`
+      ]
+    },
+
+    tech: {
+      title: "IT / Responsable Técnico",
+      subtitle: "Stack, integración, seguridad y gobernanza. Los detalles que importan.",
+      topics: ["Stack y herramientas", "Integración de sistemas", "Seguridad y gobernanza", "Evaluación de proyectos"],
+      panels: [
+        /* Panel 0: Stack */
+        `<div class="info-block">
+          <h3>Con qué trabajo habitualmente</h3>
+          <ul>
+            <li><strong>Modelos:</strong> GPT-4o, Claude 3.5/3.7, Gemini Pro, modelos locales vía Ollama</li>
+            <li><strong>Orquestación:</strong> Make, n8n, LangChain (nivel funcional), Flowise</li>
+            <li><strong>APIs:</strong> OpenAI API, Anthropic API, integración con REST genérico</li>
+            <li><strong>Almacenamiento vectorial:</strong> Pinecone, Chroma, pgvector</li>
+            <li><strong>Entorno:</strong> Windows / Linux, Docker básico, entornos cloud (Azure AI, GCP)</li>
+          </ul>
+        </div>
+        <div class="highlight-box">
+          <h3>Mi posición técnica real</h3>
+          <p>No soy ingeniero de software. Soy capaz de construir integraciones funcionales, trabajar con APIs, configurar flujos complejos y dirigir implementaciones técnicas. Para desarrollo a medida profundo, trabajo con el equipo técnico interno o con partners especializados.</p>
+        </div>
+        <div class="tags">
+          <span class="tag tag-blue">OpenAI API</span>
+          <span class="tag tag-cyan">Claude API</span>
+          <span class="tag tag-red">Make / n8n</span>
+          <span class="tag tag-green">RAG / Vector DBs</span>
+          <span class="tag tag-purple">Prompt Engineering</span>
+        </div>`,
+
+        /* Panel 1: Integración */
+        `<div class="info-block">
+          <h3>Patrones de integración que uso</h3>
+          <ul>
+            <li><strong>API wrapping:</strong> conectar modelos a sistemas existentes (CRM, ERP, intranet) sin reescribir nada</li>
+            <li><strong>RAG (Retrieval-Augmented Generation):</strong> asistentes IA que consultan la documentación interna de la empresa</li>
+            <li><strong>Webhooks y automatizaciones:</strong> disparar acciones IA desde eventos en otros sistemas</li>
+            <li><strong>Middleware ligero:</strong> Make/n8n como capa de integración entre sistemas sin código</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h3>Lo que no hago (y por qué es importante saberlo)</h3>
+          <ul>
+            <li>No desarrollo software a medida desde cero</li>
+            <li>No gestiono infraestructura de producción a gran escala</li>
+            <li>No reemplazo a un equipo de ingeniería</li>
+          </ul>
+          <p style="margin-top:8px;font-style:italic;color:var(--muted)">Saber esto evita sorpresas y permite planificar bien el proyecto desde el inicio.</p>
+        </div>`,
+
+        /* Panel 2: Seguridad y gobernanza */
+        `<div class="highlight-box">
+          <h3>Las preguntas de seguridad que debes hacerte</h3>
+          <ul>
+            <li>¿Qué datos estás enviando a servicios externos de IA?</li>
+            <li>¿Tienes acuerdos de procesamiento de datos con los proveedores?</li>
+            <li>¿El equipo sabe qué puede y qué no puede usar en herramientas IA públicas?</li>
+            <li>¿Tienes trazabilidad de las decisiones tomadas con IA?</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h3>Políticas mínimas que recomiendo implementar</h3>
+          <ul>
+            <li>Política de uso de IA para empleados (qué sí, qué no, con qué herramientas)</li>
+            <li>Clasificación de datos por nivel de sensibilidad respecto a IA</li>
+            <li>Proceso de validación humana para outputs de IA en decisiones críticas</li>
+            <li>Registro de herramientas IA aprobadas vs no aprobadas</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h3>Opciones para datos sensibles</h3>
+          <ul>
+            <li>Modelos locales (Ollama + modelos open source): sin salida de datos</li>
+            <li>Azure OpenAI / Vertex AI: datos dentro del tenant de la empresa</li>
+            <li>Anonimización antes del envío: eliminar PII antes de consultar modelos externos</li>
+          </ul>
+        </div>`,
+
+        /* Panel 3: Evaluación de proyectos */
+        `<div class="info-block">
+          <h3>Cómo evalúo la viabilidad técnica de un proyecto IA</h3>
+          <ul>
+            <li><strong>Datos disponibles:</strong> ¿qué información existe y en qué formato?</li>
+            <li><strong>Integrabilidad:</strong> ¿los sistemas actuales tienen API o export?</li>
+            <li><strong>Complejidad real:</strong> ¿es un problema de IA o un problema de proceso?</li>
+            <li><strong>Esfuerzo de mantenimiento:</strong> ¿quién lo mantiene cuando esté en marcha?</li>
+          </ul>
+        </div>
+        <div class="highlight-box">
+          <h3>Mi valor añadido en proyectos técnicos</h3>
+          <p>Ser el puente entre el negocio y el equipo técnico. Traduzco requisitos de negocio a especificaciones técnicas accionables, y explico al negocio qué es posible, qué no, y a qué coste. Evito que los proyectos mueran en reuniones de alineamiento.</p>
+        </div>
+        <div class="info-block">
+          <h3>Documentación que entrego en proyectos técnicos</h3>
+          <ul>
+            <li>Arquitectura de la solución (diagrama + descripción)</li>
+            <li>Especificación de integración para el equipo de desarrollo</li>
+            <li>Criterios de aceptación y testing</li>
+            <li>Plan de despliegue y rollback</li>
+          </ul>
+        </div>`
+      ]
+    }
+
+  };
+
+  function showContent(profileKey) {
+    const p = profiles[profileKey];
+    document.getElementById('welcome-screen').style.display = 'none';
+    const cs = document.getElementById('content-screen');
+    cs.style.display = 'block';
+    document.getElementById('content-title').textContent = p.title;
+    document.getElementById('content-subtitle').textContent = p.subtitle;
+
+    // Pills
+    const pillsEl = document.getElementById('topic-pills');
+    pillsEl.innerHTML = '';
+    p.topics.forEach((t, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'pill' + (i === 0 ? ' active' : '');
+      btn.textContent = t;
+      btn.onclick = () => showPanel(i);
+      pillsEl.appendChild(btn);
+    });
+
+    // Panels
+    const container = document.getElementById('panels-container');
+    container.innerHTML = '';
+    p.panels.forEach((html, i) => {
+      const div = document.createElement('div');
+      div.className = 'panel' + (i === 0 ? ' active' : '');
+      div.id = 'panel-' + i;
+      div.innerHTML = html;
+      container.appendChild(div);
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showPanel(idx) {
+    document.querySelectorAll('.panel').forEach((p, i) => {
+      p.classList.toggle('active', i === idx);
+    });
+    document.querySelectorAll('.pill').forEach((p, i) => {
+      p.classList.toggle('active', i === idx);
+    });
+  }
+
+  function goBack() {
+    document.getElementById('content-screen').style.display = 'none';
+    document.getElementById('welcome-screen').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
